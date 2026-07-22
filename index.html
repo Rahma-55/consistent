@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Emberlog — Habit Tracker</title>
+<meta name="description" content="Track habits, streaks, and custom challenges." />
+<meta name="theme-color" content="#14120F" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Emberlog" />
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIkVtYmVybG9nIFx1MjAxNCBIYWJpdCBUcmFja2VyIiwgInNob3J0X25hbWUiOiAiRW1iZXJsb2ciLCAiZGVzY3JpcHRpb24iOiAiVHJhY2sgaGFiaXRzLCBzdHJlYWtzLCBhbmQgY3VzdG9tIGNoYWxsZW5nZXMgbGlrZSA3NSBIYXJkLiIsICJzdGFydF91cmwiOiAiLiIsICJzY29wZSI6ICIuIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMxNDEyMEYiLCAidGhlbWVfY29sb3IiOiAiIzE0MTIwRiIsICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQU1BQUFBREFDQVlBQUFCUzNHd0hBQUFHQzBsRVFWUjRuTzNkdlkxY1ZSZ0c0Rm1MRU1tU1phTHR3QVVRT25RVEJLUVVRQmtVUUVyZ0pnZ2RVZ0FkT01LeVpJbmNSR1BHNjVrNzUvLzNlVUpiN043Z2ZiL3ZuRHZyNWVFMG1KY3Zubi91L1F6VTllSGpwNGZlejNEVzlVR0VuZE9wYnlHYWYyT2g1MGpyTWpUN1pvSlByQlpscVA0TkJKOWNOWXRRN1FzTFBxWFZLRUx4THlqNDFGYXlDTTlLZmFIVFNmaHBvMlRPaWpSSjhPa2xkeHRrYndEaHA2ZmMvR1VWUVBnWlFVNE9rd3NnL0l3a05ZOUpCUkIrUnBTU3krZ0NDRDhqaTgxblZBR0VueG5FNURTNEFNTFBURUx6R2xRQTRXZEdJYm05V3dEaFoyYjM4bHYwUnlGZ05vY0ZNUDFad1ZHT2J4WkErRm5KclR3N0FyRzFxd1V3L1ZuUnRWemJBR3p0bXdLWS9xenNhYjV0QUxiMlZRRk1mM1p3bVhNYmdLMTlLWURwejA3T2ViY0IySm9Dc0xXSDA4bnhoMzNaQUd4TkFkaWFBckExQldCcnoxeUEyWmtOd05ZVWdLMHBBRnRUQUxhbUFHeE5BZGlhQXJBMUJXQnJDc0RXRklDdEtRQmJVd0MycGdBRGVmdjZzZmNqYkVjQkJpSDhmU2pBQUM3RHJ3aHRLUUJiVTRET1RQeStGS0NqcCtGLzgrcng2cDlUandKMGNpdjh0S1VBSFJ5Rlh4SGFVb0RHUWllL1kxQWJDdENSYWQrZkFqUVVPdFZkaHR0UmdFWmNlc2VrQUEwSS83Z1VvTEhZOERzRzFhVUFsVjBHT0NiOHRrUWJDbEJSYXZocFJ3RWF5QTIvWTFBOUNsQkppZERhR3ZVcFFHVWxRdnpUdS9jRm5vUnJGS0FDUjVaNUtFQmhwUysramtGMUtVQWxnanNIQlNpb3h0SG5oOS8vS3Y0MStaOENGT0tkLzV3VVlHQ21mMzBLVUlEcFB5OEZ5RlFyL0taL0d3cXdJSjlEaEZPQURDTk9mK0dQb3dBTCtlZVhIM3Mvd25RVUlORm8wLzlwK0cyQ01BcVF3RnVmZFNqQVFFcE5mOElwUUtUUnAvK0l6elF5QlJqRW4zK24vY3kvNlo5SEFTS2QvM0ZLalVuNzl2VmowY3VyaS9COUNqQ0lONjhlbzM4am5PbWZUd0VTcFI1Wjdya3NnUWxlbndJa3FQMXZkRU8yZ2VsZmhnSjA5dSt2Zjl6OHU5UnRjSGsvc1VXT0tjRGdybTBEMDc4Y0JVajAwN3YzMmZlQTgvUS8yZ0puZm1WNkhkLzFmZ0RDK1pDclBCdUFyU2xBcGxxdlEwdHliTHBOQVRMa3ZBNTlldTRQdVFmRWNGd0tvd0JzVFFFS21PRVl4SFVLa01sdmJwNmJBblJRK3J4UE9nVVlpR0swcHdBRmxQaFVtRDRVWUFQdUtiY3B3S0pzcERBS1VNRGIxNDgrZUpxVUFqUjJkTkg5L3JlZkd6NEpwNU1DWkRQOTU2WUFiRTBCTXBqKzgxT0F4bTZkODUzLysxQ0FSSDdHZmcwS2tDSDErR1BhajBNQkVwais2MUNBUkNOZmZuMEtIRTRCT3JrOEJ0VThFdms1b0dNS0VNbnhaeTBLa0tEVThjZGx1RDhGaUdENnIwY0JJcFcrL05vQ2ZTbEFJTk4vVFFvUVllUlhuMmRlZ2NaUmdBQ20vN29VWUdFK0E3aFBBZTY0blA2akh5OUdmNzRSS1FCYlU0QkZPZjZFVVlBN1pnbVM0MDhhQllna2FHdFJnQVhOc3JWR29BQUxzSlhTS1VBQUUzVmRDcEJnNUltcnJIRVVZSElqbDNFR0NoQm9oc2s2d3pPT1JnSFltZ0lrR3VIb01jSXp6RTRCRnVINGswWUJJZ2paZWhSZ1VvNC9aU2hBaGxGQ2FET2xVNEJJSTRSdGxPS3RRQUV5dFE2ajhKZWxBQVcwQ3VXMTd6UENScHFaQWhSaU1zL3A0ZVdMNTU5N1A4U01qbjVWU28zZkgyVDYxMkVEVkZCNkd3aC9QUXFRNkY0QVM1VkErT3RTZ0F5MVMrQmVVWjhDWktwVmdsdi9uZWxmbGt0d1FhVXV4c0xmamcxUTBGRkFRemVCOExlbEFJWGRLMEhLa1VqNDYxR0FDbEx2QmQ3NHRLY0FsY1NXd0J1ZlBoU2dvdEFTT1BmMzR5MVFBeW4vaHhuaGI4TUdhQ0Eyek1MZmpnM1EyTDF0SVB4dFBmdnc4ZE5ENzRmWXlWSEFoYjg5UjZBT0JIMGNDdERKMHhJb1JSOEswTkU1OU1MZno1Znp2OHN3dS9udzhkT0REY0RXRklDdGZTbUExNkhzNUp4M0c0Q3RLUUJiKzZvQWprSHM0RExuTmdCYis2WUF0Z0FyZTVwdkc0Q3RYUzJBTGNDS3J1WGFCbUJyTnd0Z0M3Q1NXM2srM0FCS3dBcU9jdXdJeE5MdURmRzdCYkFGV0ZuUUJsQUNaaFNTMitBamtCSXdrOUM4UnQwQmxJQVp4T1EwK2hLc0JJd3NOcDlKYjRHVWdCR2w1REw1TmFnU01KTFVQR1o5RHFBRWpDQW5oMFVDN0ZlcTBFT0pBVngwZ2lzQ3JaUTZmUlQ5VVFoSElsb29tYk5xZ2JVTktLM0dnSzArc1JXQlhEVlBGczJPTElwQXJCWkg2dVpuZGtYZ1NPdDdaTmRMcXpKd092VjllZklmK2JjZG1kL1l1clFBQUFBQVNVVk9SSzVDWUlJPSIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55In0sIHsic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBZ0FBQUFJQUNBWUFBQUQwZU5UNkFBQVMya2xFUVZSNG5PM2RQWTVrUjNhQTBkZUVUQUVFQ01ycUhYQUJZN2JKVGRDUU93dlFNclFBdVRKNkUyUFMxQUptQjIwTlFZREErSlF4VEhaV1Z2NjhuNGdYOThZOXg1WEF5WHBsM0M5dXZLeitzQkRTOTk5OSsvdm96d0RRd2krLy92Wmg5R2ZnUGIrVWdReDVBSUV3aW9kK0FvTWVZQnRSMEo4SDNJR0JEOUNXSUdqUEEyM0UwQWM0anlBNHpnUGN5Y0FIaUVFTTdPT2hiV0RvQThRbUJ0YnpvRll3K0FIeUVRUFBlVGdQR1BvQTh4QUQ3M2tnTnd4K2dIa0pnYTg4aUQ4WS9BQjFDSUhpQVdEb0E5UldPUVJLL3VBR1B3RFhLb1pBdVIvWThBZmdrVW9oVU9ZSE5mZ0JXS3RDQ0V6L0F4cjhBT3cxY3doTSs0TVovQUMwTUdzRVRQbERHZjRBdERaYkNFejF3eGo4QVBRMlN3aDhNL29EdEdMNEEzQ0dXZVpOK29xWjVSY0JRRDZadHdHcE53Q0dQd0FqWlo1RGFRTWc4ME1IWUI1WjUxRzYxVVhXQnczQS9ESmRDYVRhQUJqK0FFU1dhVTZsQ1lCTUR4V0F1ckxNcS9Dcmlpd1BFZ0N1UmI4T0NQM2hESDhBc29zYUFtR3ZBQXgvQUdZUWRaNkZESUNvRHdzQTlvZzQxOElGUU1TSEJBQkhSWnR2b1FJZzJzTUJnSllpemJrd0FSRHBvUUJBTDFIbVhZZ0FpUEl3QU9BTUVlYmU4QUNJOEJBQTRHeWo1OS9RQUJqOXd3UEFTQ1BuNExBQU1Qd0JZTnc4SEJJQWhqOEFmRFZpTHA0ZUFJWS9BTHgzOW53OE5RQU1md0I0N013NWVWb0FHUDRBRU1md3J3RUNBRitkZFdBK0pRQ2MvZ0ZndlRQbVp2Y0FNUHdCWUx2ZTg3TnJBQmorQUxCZnp6bnFIUUFBS0toYkFEajlBOEJ4dmVacGx3QXcvQUdnblI1enRYa0FHUDRBMEY3citlb2RBQUFvcUdrQU9QMERRRDh0NTJ5ekFERDhBYUMvVnZQV0ZRQUFGTlFrQUp6K0FlQThMZWJ1NFFBdy9BSGdmRWZucnlzQUFDam9VQUE0L1FQQU9FZm1zQTBBQUJTME93Q2MvZ0ZndkwzejJBWUFBQXJhRlFCTy93QVF4NTY1dkRrQURIOEF5TThWQUFCTVlPc0JmVk1BT1AwRHdCeHNBQUJnRWxzTzZnSUFBQXBhSFFEVy93QVEzOXA1YlFNQUFBV3RDZ0NuZndESVk4M2N0Z0VBZ0lKZUJvRFRQd0RrODJwKzJ3QUFRRUVDQUFBS2Vob0ExdjhBa05lek9XNERBQUFGUFF3QXAzOEF5Ty9SUExjQkFJQ0NCQUFBRkhRM0FLei9BV0FlOSthNkRRQUFGQ1FBQUtBZ0FRQUFCYjBMQVBmL0FEQ2YyL2x1QXdBQUJRa0FBQ2pvVFFCWS93UEF2SzdudkEwQUFCUWtBQUNnSUFFQUFBWDlHUUR1L3dGZ2ZwZDVid01BQUFVSkFBQW9TQUFBUUVFQ0FBQUtFZ0FBVU5DSFpmRU5BQUNveGdZQUFBb1NBQUJRa0FBQWdJSUVBQUFVSkFBQW9DQUJBQUFGZmVNcmdBQlFqdzBBQUJRa0FBQ2dJQUVBQUFVSkFBQW9TQUFBUUVFQ0FBQUtFZ0FBVUpBQUFJQ0NCQUFBRkNRQUFLQWdBUUFBQlFrQUFDaElBQUJBUVFJQUFBb1NBQUJRa0FBQWdJSUVBQUFVSkFBQW9DQUJBQUFGQ1FBQUtFZ0FBRUJCQWdBQUNoSUFBRkNRQUFDQWdnUUFBQlFrQUFDZ0lBRUFBQVVKQU9DbHo1OCtqdjRJUUdNQ0FIaks4SWM1Q1FEZ29ldmhMd1JnTGdJQXVNdkFoN2tKQUFBb1NBQUE3enc2L2RzS3dEd0VBUENHSVE4MUNBRGdUNFkvMUNFQWdHVloxZzkva1FCekVBQ0FvUTRGQ1FBQUtFZ0FRSEY3VHY4MkJwQ2ZBSURDREhLb1N3QkFVWVkvMUNZQW9LQVd3MTlBUUc0Q0FJclpPcmgvL01HZ2h4a0pBT0Fod3gvbUpRQ2drQzJuLyt2aC95Z0VYQU5BWGdJQWlqQ3NnV3NDQUFwdzd3L2NFZ0F3dVZiRDN6VUF6RVVBd01TYy9JRkhCQUN3TEl2aEQ5VUlBSmpVM2pmKzkvei91UWFBZkFRQVRNaEFCbDRSQURDWlVmZitvZ055RVFBd2tUT0d2M2NGWUE0Q0FDYmhqWDlnQ3dFQUJmVWEvcTRCSUE4QkFCTTRlL0RhSGtCK0FnQ1NzL29IOWhBQWtGakU0ZThhQUhJUUFKRFU2T0Z2a3dDNUNRQW93TEFHYmdrQVNLakhuL2x0eVRVQXhDY0FJSmxJdzlWbUFmSVNBREF4QXhwNFJBQkFJdEZYLzljaWJTcUE5d1FBVE9qTTRUODZOSUI5QkFBa3NmWkViU0FEYXdnQVNDRHI4SGNOQUhFSkFPQ3dhT0VCdkNZQUlMaXNwMzhnTmdFQWdjMHcvRjBEUUV3Q0FKS0xNdnlqZkE1Z0hRRUFRVGs1QXowSkFBaG9odFgvTlRFRDhRZ0FTQ3JpOEkvNG1ZRDdCQUFFTStOcCthZWZ2NHorQ01BTkFRQUpPV2tEUndrQUNHVE42VC82OEwvOWZFNy9FSk1BZ0NCbVhQMERjUWtBU0NUNjZmK1cwei9FSlFBZ2dObE8vOWxDQlNvU0FERFliTi81djNENmg5Z0VBQ1NRYmZnRDhRa0FHR2kyMWYrMWYvejFMNk0vQXZDRUFJQkJabDM5QXprSUFBZ3M4L0Qvai8vNXY5RWZBWGhDQU1BQU02LytnUndFQUFUbDlBLzBKQURnWkRQOHVWOGdQd0VBSjZxdytuZjZoeHdFQUFUajlBK2NRUURBU1Nxcy9wMytJUThCQUNlb3NQb0hjaEVBRUlUVFAzQW1BUUNkVlZqOUEva0lBT2lveXVyZjZSL3lFUUF3bU5NL01JSUFnRTZjL29ISUJBQjA0Ri82QTZJVEFERElETVBmNlIveUVnRFFXSlhWZnhaK0gzQ2ZBSUFCblA3UFlmakRZd0lBR3ZLZGZ5QUxBUUNOVkRwdFpqdjlWL3Jkd0ZvQ0FFN2s5QTlFSVFDZ2dVcXIvMnluZitBK0FRQUhHVFpBUmdJQVR1RDAzOTgvL3ZxWFpWa0VHYXdsQU9DQVNxdi95TllNZjJFQWJ3a0EyS25hUUlsOCtnZTJFd0RRa2ROL2Y1ZlQvN0o0M3JDRkFJQWRxcTMrbmY1aFBnSUFTT3Y2OUE5c0l3QmdJNmYvR0F4L09FWUF3QWJWWHZ5YmpkOGZmQ1VBb0RHbi8vNmVuZjVuZXY3UWt3Q0FsYXF0L29HNUNRRGdyb3luZjJBOUFRQXIvZlR6bDZmLzk5bE8vNTgvZlF4M1oyNzRRenNDQUJxWWJmai83ZTlmWXlkYUJCdzEyODhEZXdrQTRLVUkyNEF0cC8vWmdneDZFQUN3d2IxcmdObUd6ZlhwLzlib0NBRGFFUURBR3ovKzhQRnAxSXpZQnJqN2gvWUVBQnowN01TYzJhdk5obTBBNUNZQWdJY2liQU42blA3RkN3Z0EyT3pWMXdGbk5Hb2JjR1Q0ei9adUJyUW1BS0NCV2E4QnJrWFlCZ0R0Q0FCZ2s3TzJBVjc4Zzc0RUFPeFE4UnJnbW0wQTVDY0FnTjE2YlFQT09QMExGS29UQU5CSWhmY0E3bW05RGJENmgzTUlBTmlwK2pYQXJUVWhjRGJmQklESEJBQVU5OC8vK3QrbS83MGoyd0NuZnppUEFJQ0dxbDREM0lxNERRRGVFZ0J3UVBacmdNdnB2L1VXNEdMTE5tREU2VitJVU5tL2pmNEF3Tnd1RWZCb08vTDUwL050QWRDSERRQTA1aHJndmxGRFhsekFmUUlBV0phbDN6WEF0WHZ2QmhqUU1JWUFnSU95dmdkd3hzQi94TkNIOGJ3REFBd2hBbUFzR3dEb0lPdDdBQ08zQXFQNEpnQlZDUUJvSU9zMVFCVzJEZkNlQUlDQ0twNzBnYmNFQUhUaUdnQ0lUQUJBSTY0QmdFd0VBQlRqaFArZUZ3R3BTQUJBUjY0QjR2QWlJTHdsQUtBaDF3QkFGZ0lBQUFvU0FOQlpwR3VBTGF2OUdhOEJnSzhFQU1EaVJVRHFFUURRbVBjQTR2SWlJSHdsQUFDZ0lBRUFKNGp3SG9BN2ZlQ2FBSUFPWEFNQTBRa0FBQ2hJQU1CSklsd0RiT1hhQU9ZbEFLQVQxd0JBWkFJQUNuQ1NCMjRKQURoUnhtdUFtVHg3L2pZMlZDTUFvQ05EQlloS0FBQkFRUUlBQUFvU0FIQ3lzOThEOEFJZ2NJOEFnTTY4QndCRUpBQUFvQ0FCQUFOaytqcWdLd1NZa3dDQUU3Z0dBS0lSQUFCUWtBQ0FBWDc4NGVNcC96dlc5OEFqQWdCTzhQblRPUU9meHpLOWR3Rm5FQUJ3c3JOTy82em5IUTBxRWdEUVdmYlQvNy8vOTMrTy9naEFCd0lBVHVUMEQwUWhBS0Nqa2FkL0x3QUN6d2dBT0luVFB4Q0pBSUJPc3QvOUw0djdmNWlaQUFDQWdnUUFkSEI3K3JmK0I2SVJBRENoRmk4QVd2L0QzQVFBZE9iMEQwUWtBS0N4R1Y3K200MC9Bd3p2Q1FEb3lPa2ZpRW9BUUVOUlR2OUg3Ky9kLzhQOEJBQjA0dlNmZzM4SWlLb0VBRFFTNWZSLzRSUVBQQ01BZ0RlRUE5UWdBS0FCZi9nSHlFWUF3TVNjNW9GSEJBQWM1UFFQWkNRQVlISmJ0Z0EyQmxDSEFJQ0duUDZCTEFRQUhCRHRxMzhBYXdrQUtLRHlhdCsvQXdEM0NRRFlhYmFYL3lwSEFsUWtBS0FJQXg2NEpnQmdoOWxPLzBBOUFnQW95ejhFUkdVQ0FEYktmUHAzRFFCY0NBQkFHRUJCQWdBMnlIejZ2ekRzZ1dVUkFBQlFrZ0NBbGZ6VlAyQW1BZ0IyeXJqK3YzQU5BQWdBS0c3bUdQQm5nT0V4QVFBcnpQRHkzNjJaQnovd21nQUFnSUlFQUx3dzQrbi93aFlBNmhJQUFGQ1FBSUFuWmo3OVYrZmZBYUE2QVFBQUJRa0FlTUFmL3NuTlZ3RGhPUUVBSzFuL0F6TVJBSENIMHo4d093RUFLemo5NTJMOUQ2OEpBQUFvU0FEQURWLzlBeW9RQU1CVTFxei8vUTBBRUFEd2h0TS9VSVVBQUlDQ0JBRDh3VmYvOHJQK2gvVUVBRHpoNjJUQXJBUUFMRTcvUUQwQ0FKaUM5VDlzSXdBb3ora2ZxRWdBd0F2ZUF3Qm1KQUNBRXF6LzRTMEJRSGtHUTM2Mk5MQ2RBQUNBZ2dRQXJPQ0VtWnN0RDd3bkFJRFV4Qm5zSXdCZ2NVSUU2aEVBc0pLVFprN2lEdTRUQUVCYW9nejJFd0FBVUpBQWdEOVlGYy9IN3hRZUV3Q3dnWlZ6SEg0WGNJd0FBSUNDQkFCY3NUS2VoOThsUENjQWdIU3MvK0U0QVFBYkdUN0FEQVFBTUIzcmYzaE5BTUFOd3lNMkd4aG9Rd0RBRG9ZUWtKMEFBS1ppZ3dQckNBQzR3eENKeWVZRjJoRUF3RFNFRzZ3bkFHQW5wMUVnTXdFQXBDQzRvQzBCQUE5WUorZmk5d1hiQ0FBNHdLa1V5RW9BQU9FSkxXaFBBQURwV2YvRGRnSUFuakJZZ0ZrSkFEakllaHJJU0FBQW9iMEtMRnNhMkVjQXdBc0dEREFqQVFBQUJRa0FhTUI3QUgxWS8wTS9BZ0FBQ2hJQXNJS1RKakFiQVFDTnVBWm95L29mK2hJQUFGQ1FBQUNBZ2dRQXJHVGxmQjdyZitoUEFFQkQzZ01Bc2hBQVFDZ2lDczRoQUdBRHErZSsxZ3gvdndOb1F3QUFJVGo1dzdrRUFEUm1rRzNubWNINUJBQ1FodlUvdENNQVlLTTFROGlKZGozUENzWVFBTkNKd2ZhYVp3VGpDQURveUlCN2JPdXpzZjZIdGdRQTdMQmxHUDN0NzErRXdBM1BBOFlUQUhBU1ErOWZQQWVJUVFEQWlhb1B2NzAvdi9VL3RDY0E0R1JWSTZEcXp3MVJDUURZNmNpcDFEQmN6K2tmK2hBQU1FaWxDTEQ2aDNnRUFBeFVJUUlNZjRoSkFNQmdNMGZBekQ4YlpQZmgrKysrL1gzMGg0RE1Qbi82Mk95LzllTVA3ZjVib3gwWi9rNy8wSjhOQUFReXk0blo4SWY0QkFBYzFIcGdaWThBd3g5eUVBRFFnQWo0RjhNZjhoQUEwRWoxQ0REOElSY0JBQTM5OVBPWHBzTXNXd1RzWWZqREdBSUFPcWdXQWI3ckQva0lBT2lrZFFSRURZR29ud3Q0VGdCQVI3Ty9GK0RlSC9JU0FORFpyQkZnK0VOdUFnQk9NRnNFR1A2UW53Q0FrOHdTQVlZL3pNRy9CUUFEWlAzM0F3eC9tSWNOQUF4UTdXdUNoai9FWXdNQUE3WGNCQ3hMMzIyQTcvckRYR3dBWUtBczd3VmsyRElBMndnQUdDeDZCTGozaHprSkFBZ2dhZ1FZL2pBdkFRQkJSSXNBd3gvbTVpVkFDR2owMXdRTmY1aWZEUUFFTlBKcmdvWS8xQ0FBSUtoc2Z5dkE4SWRjWEFGQWNHZityUURmOVljNmJBQWd1TE5lRHZSZGY2aEZBRUFDdlNQQXZUL1U4MkZabHNVMUFPVFIraHNDaGovVUpBQWdvZGJ2QmV4aCtFTnVyZ0Fnb2RIRGQvVC9QbkNjQUlDa1JnMWh3eC9tSUFBZ3NiT0hzZUVQOHhBQWtOeFpROW53aDdrSUFKaUE0UXhzNVZzQU1Ka2UzeEFRR0RDZmI1WmxXWDc1OWJjUG96OEkwRWJyWVczNHczeCsrZlczRDY0QVlFS3RocmJoRC9NU0FEQ3BvOFBiOEllNUNRQ1kyTjRoYnZqRC9BUUFURzdyTURmOG9ZWS9BOENMZ0RDdnRVUGQ4SWY1WGVhOURRQVU4ZFBQWHd4NDRFOENBSXA1RkFIaUFHb1JBRkRRN2JBMy9LR2VOd0hnUFFDbzR6TDBEWCtvNDNyT3Z4djQvaXd3QU16cE9nQmNBUUJBUVFJQUFBcDZGd0RlQXdDQStkek9keHNBQUNoSUFBQkFRWGNEd0RVQUFNemozbHkzQVFDQWdnUUFBQlQwTUFCY0F3QkFmby9tdVEwQUFCUWtBQUNnb0tjQjRCb0FBUEo2TnNkdEFBQ2dJQUVBQUJONnRjVi9HUUN1QVFCZ1BqWUFBRkRRcWdDd0JRQ0FQTmJNYlJzQUFDaG9kUURZQWdCQWZHdm50UTBBQUJTMEtRQnNBUUFncmkxejJnWUFBQXJhSEFDMkFBQVF6OWI1YkFNQUFBWHRDZ0JiQUFDSVk4OWN0Z0VBZ0lKMkI0QXRBQUNNdDNjZTJ3QUFRRUdIQXNBV0FBREdPVEtIRDI4QVJBQUFuTy9vL0hVRkFBQUZOUWtBV3dBQU9FK0x1V3NEQUFDSnREcDBOd3NBV3dBQXlLUHBCa0FFQUVBL0xlZXNLd0FBU0tEMUlidDVBTmdDQUVCOFhUWUFJZ0FBMnVreFY3dGRBWWdBQURpdTF6ejFEZ0FBQk5Yek1OMDFBR3dCQUNDbTdoc0FFUUFBMi9XZW42ZGNBWWdBQUZqdmpMbDUyanNBSWdBQVhqdHJYbm9KRUFDQ09QT3dmR29BMkFJQVFBeW5id0JFQUFDOGQvWjhISElGSUFJQTRLc1JjM0hZT3dBaUFBREd6Y09oTHdHS0FBQXFHemtIaDM4TFFBUUFVTkhvK1RjOEFKWmwvRU1BZ0RORm1Ic2hBbUJaWWp3TUFPZ3R5cndMRXdETEV1ZWhBRUFQa2VaY3FBQllsbGdQQndCYWlUYmZ3Z1hBc3NSN1NBQndSTVM1RnU0RFhmdit1MjkvSC8wWkFHQ3ZpSVAvSXV3SHV5WUVBTWdtOHZCZmxxQlhBTGVpUDBRQXVKWmhicVVJZ0dYSjhUQUJJTXU4U3ZFaHI3a09BQ0NpTElQL0l0V0h2U1lFQUlnaTIvQmZsa1JYQUxjeVBtd0E1cE4xSHFYODBOZHNBZ0FZSWV2Z3Ywajk0YThKQVFET2tuMzRMOHRFQWJBc0lnQ0F2bVlZL0JmVC9DRFhoQUFBcmMwMC9KZGwwZ0JZRmhFQVFCdXpEZjZMS1grb2EwSUFnTDFtSGY3TFVpQUFMb1FBQUd2TlBQZ3ZwdjhCYndrQkFCNnBNUGd2eXZ5Z3Q0UUFBQmVWQnY5RnVSLzRsaEFBcUt2aTRMOG8rNFBmRWdJQWRWUWUvQmZsSDhBdElRQXdMNFAvS3cvaUFTRUFNQWREL3o0UFpRVXhBSkNQd2YrY2g3T0JFQUNJemRCZno0UGFTUXdBeEdEbzcrT2hOU0lJQU01ajZCL25BWFlnQmdEYU12RGI4MEJQSUFnQXRqSHcrL09BQnhJR0FJYjlLUDhQV29pdzFtR3VGUTBBQUFBQVNVVk9SSzVDWUlJPSIsICJzaXplcyI6ICI1MTJ4NTEyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55In0sIHsic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBTUFBQUFEQUNBWUFBQUJTM0d3SEFBQUU0VWxFUVZSNG5PM2RQWTRjVlJpR1VSc1JJbG15VERRNzhBSUlKL1FtSEpDeUFKYkJBa2dKWmhPRURsa0FPM0JFU202aUVhM1JkSGZWcmZ0Yjd6a2h5RkRCOTl5ZjZwbjIydy92MzMxN0E2RytHLzBBTUpJQWlDWUFvZ21BYUFJZ21nQ0lKZ0NpQ1lCb0FpQ2FBSWdtQUtJSmdHZ0NJSm9BaUNZQW9nbUFhQUlnbWdDSUpnQ2lDWUJvQWlDYUFJZ21BS0lKZ0dnQ0lKb0FpQ1lBb2dtQWFBSWdtZ0NJSmdDaUNZQm9BaUNhQUlnbUFLSUpnR2dDSUpvQWlDWUFvZ21BYUFJZ21nQ0lKZ0NpQ1lCb0FpQ2FBSWdtQUtJSmdHZ0NtTWpUNDhQb1I0Z2pnRWtZL2pFRU1JSEw0UmRDWHdJZ21nQUdzK0tQSllDQlhnNy9wNDhQci81ejJoSEFJTmVHbjc0RU1NQ3Q0UmRDWHdMb2JPdks3eGpVaHdBR3N0cVBKNENPdHE3cUxzUDlDS0FUbDk0NUNhQUR3ejh2QVhTMmQvZ2RnOW9TUUdPWEE3eG4rTzBTZlFpZ29kTGhweDhCZEhCMCtCMkQyaEZBSXpXRzFxN1JuZ0FhcXpIRW43OThyZkFrdkVZQURUaXlyRU1BbGRXKytEb0d0U1dBUmd6dUdnUlFVWXVqejQrLy8xWDl2OG4vQkZDSmQvNXJFc0RFclA3dENhQUNxLys2QkhCUXErRzMrdmNoZ0JQeU9jUjJBamhneHRYZjhPOGpnQlA1NTVlZlJqL0NjZ1JRYUxiVi8rWHcyd20yRVVBQmIzM09Rd0FUcWJYNnM1MEFkcHA5OVoveG1XWW1nRW44K1hmWnoveGIvWThSd0U3UHY1elNZcVY5ZW55b2VubDFFYjVQQUpQNDlQRmg5emZDV2YyUEUwQ2gwaVBMUFpjUldNSGJFMENCMXIranUyVTNzUHJYSVlEQi92MzFqNnYvcm5RM3VMeWYyRVZ1RThEa1h0c05yUDcxQ0tEUTV5OWZEOThEbmxmL1c3dkFNMStaM3NiM294K0E3WHpJVlo4ZGdHZ0NPS2pWNjlDYUhKdXVFOEFCUjE2SHZqejNiN2tIN09HNHRJMEFpQ2FBQ2xZNEJ2RTZBUnprbTV2WEpvQUJhcC8zS1NlQWlRaWpQd0ZVVU9OVFljWVFRQUQzbE9zRWNGSjJwRzBFVU1IVDQ0TVBuaFlsZ001dVhYUi8rTzNuamsvQ216Y0NPTXpxdnpZQkVFMEFCMWo5MXllQXpxNmQ4NTMveHhCQUlUOWpmdzRDT0tEMCtHTzFuNGNBQ2xqOXowTUFoV2ErL1BvVWVEc0JESEo1REdwNUpQSnpRTGNKWUNmSG4zTVJRSUZheHgrWDRmRUVzSVBWLzN3RXNGUHR5NjlkWUN3QmJHVDFQeWNCN0REenE4OW5Yb0h1STRBTnJQN25KWUFUOHhuQWZRSzQ0M0wxbi8xNE1mdnp6VWdBUkJQQVNUbitiQ09BTzFZWkpNZWZNZ0xZeWFDZGl3Qk9hSlZkYXdZQ09BRzdVamtCYkdCRlBTOEJGSmg1eFJYclBnSlkzTXd4cmtBQUc2MndzcTd3akxNUkFORUVVR2lHbzhjTXo3QTZBWnlFNDA4WkFleGd5TTVIQUl0eS9LbERBQWZNTW9SMnBuSUMyR21HWVpzbHZETVF3RUc5aDlIdzF5V0FDbm9ONVd2L254bDJwSlVKb0JJcjg1cmVmbmovN3R2b2gxalJyYTlLYWZIOVFWYi9OdXdBRGRUZURReC9Pd0lvZEc4QWEwVmcrTnNTd0FHdEkzQ3ZhRThBQjdXSzROcWZzL3JYNVJKY1VhMkxzZUh2eHc1UTBhMEIzYm9UR1A2K0JGRFp2UWhLamtTR3Z4MEJORkI2TC9ER3B6OEJOTEkzQW05OHhoQkFRMXNqY080ZngxdWdEa3IraGhuRDM0Y2RvSU85dzJ6NCs3RURkSFp2TnpEOGZka0JPcnMxNElhL1B3RU1ZTkRuSVlCQlhrWWdpakVFTU5EejBCditjVnlDaVdZSElKb0FpQ1lBb2dtQWFBSWdtZ0NJSmdDaUNZQm9BaUNhQUlnbUFLSUpnR2dDSUpvQWlDWUFvZ21BYUFJZ21nQ0lKZ0NpQ1lCb0FpQ2FBSWdtQUtJSmdHZ0NJSm9BaUNZQW9nbUFhQUlnbWdDSTloOVJ0bUJsRi9HQVlRQUFBQUJKUlU1RXJrSmdnZz09IiwgInNpemVzIjogIjE5MngxOTIiLCAidHlwZSI6ICJpbWFnZS9wbmciLCAicHVycG9zZSI6ICJtYXNrYWJsZSJ9LCB7InNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQWdBQUFBSUFDQVlBQUFEMGVOVDZBQUFQY0VsRVFWUjRuTzNkc1pFYzF4V0cwYUZLcHFwWXhTSXRaSUFBYU1KRUVqRGtNZ0NGd1FEa3lrQVNOR0VxQUdZQWk2NTh5aUNYMkIzTXpIYlB2TzUrOS83bnVHUUJnMTNqZnUrKzd0MXZ2di91Mjk5UEFFQ1V2eDM5QVFDQS9Ra0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQU9CVkg5KzlPZm9qQUlNSkFPQW13eDk2RWdEQVZjK0h2eENBWGdRQWNKR0JENzBKQUFBSUpBQ0FyMXc3L2RzS1FCOENBSGpCa0ljTUFnRDRpK0VQT1FRQWNEcWRsZzkva1FBOUNBREFVSWRBQWdBQUFna0FDSGZQNmQvR0FPb1RBQkRNSUlkY0FnQkNHZjZRVFFCQW9CSERYMEJBYlFJQXdxd2QzTy9mR3ZUUWtRQUFyakw4b1M4QkFFSFduUDZmRC85ckllQWFBT29TQUJEQ3NBYWVFd0FRd0wwL2NFNEFRSE9qaHI5ckFPaEZBRUJqVHY3QU5RSUFPSjFPaGora0VRRFExTDFQL04vei83a0dnSG9FQURSa0lBT3ZFUURRekZIMy9xSURhaEVBME1nZXc5K3pBdENEQUlBbVBQRVByQ0VBSU5CV3c5ODFBTlFoQUtDQnZRZXY3UUhVSndDZ09LdC80QjRDQUFxYmNmaTdCb0FhQkFBVWRmVHd0MG1BMmdRQUJEQ3NnWE1DQUFyYTRzZjhqdVFhQU9ZbkFLQ1ltWWFyelFMVUpRQ2dNUU1hdUVZQVFDR3pyLzZmbTJsVEFYeE5BRUJEZXc3L28wTUR1SThBZ0NLV25xZ05aR0FKQVFBRlZCMytyZ0ZnWGdJQWVOaHM0UUc4VGdEQTVLcWUvb0c1Q1FDWVdJZmg3eG9BNWlRQW9MaFpodjhzbndOWVJnREFwSnljZ1MwSkFKaFFoOVgvYzJJRzVpTUFvS2daaC8rTW53bTRUQURBWkRxZWxqOTgrbnowUndET0NBQW95RWtiZUpRQWdJa3NPZjNQUHZ6UFA1L1RQOHhKQU1Ba09xNytnWGtKQUNoazl0UC9PYWQvbUpjQWdBbDBPLzFYQ3hWSUpBRGdZTjNlK1gvaTlBOXpFd0JRUUxYaEQ4eFBBTUNCdXEzK24vdnRweCtQL2dqQURRSUFEdEoxOVEvVUlBQmdZcFdIL3cvLy91L1JId0c0UVFEQUFUcXYvb0VhQkFCTXl1a2YySklBZ0oxMStIRy9RSDBDQUhhVXNQcDMrb2NhQkFCTXh1a2YySU1BZ0owa3JQNmQvcUVPQVFBN1NGajlBN1VJQUppRTB6K3dKd0VBRzB0WS9RUDFDQURZVU1ycTMra2Y2aEVBY0RDbmYrQUlBZ0EyNHZRUHpFd0F3QWI4cGo5Z2RnSUFEdEpoK0R2OVExMENBQVpMV2YxWDRmc0Jsd2tBT0lEVC96NE1mN2hPQU1CQTN2a0hxaEFBTUVqU2FiUGE2VC9wZXdOTENRRFlrZE0vTUFzQkFBTWtyZjZybmY2Qnl3UUFQTWl3QVNvU0FMQURwLy90L2ZiVGo2ZlRTWkRCVWdJQUhwQzArcC9aa3VFdkRPQWxBUUIzU2hzb001LytnZlVFQUd6STZYOTdUNmYvMDhuWEc5WVFBSENIdE5XLzB6LzBJd0NBc3A2Zi9vRjFCQUNzNVBRL0I4TWZIaU1BWUlXMEIvKzY4ZjJETHdRQURPYjB2NzFicC85T1gzL1lrZ0NBaGRKVy8wQnZBZ0M0cU9McEgxaE9BTUJDSHo1OXZ2bmZ1NTMrUDc1N005MmR1ZUVQNHdnQUdLRGI4UC9sMXkreE0xc0VQS3JidndmdUpRQ0FWODJ3RFZoeit1OFdaTEFGQVFBclhMb0c2RFpzbnAvK3p4MGRBY0E0QWdCNDRmM2JOemVqNW9odGdMdC9HRThBd0lOdW5aZ3JlMjJ6WVJzQXRRa0E0S29adGdGYm5QN0ZDd2dBV08yMTF3RTdPbW9iOE1qdzcvWnNCb3dtQUdDQXJ0Y0F6ODJ3RFFER0VRREFLbnR0QXp6NEI5c1NBSENIeEd1QTUyd0RvRDRCQU54dHEyM0FIcWQvZ1VJNkFRQ0RKRHdIY01ub2JZRFZQK3hEQU1DZDBxOEJ6aTBKZ2IxNUV3Q3VFd0FRN24vLytzL1FQKytSYllEVFAreEhBTUJBcWRjQTUyYmNCZ0F2Q1FCNFFQVnJnS2ZULytndHdKTTEyNEFqVHY5Q2hHUi9QL29EQUwwOVJjQzE3Y2pIZDdlM0JjQTJiQUJnTU5jQWx4MDE1TVVGWENZQWdOUHB0TjAxd0hPWG5nMHdvT0VZQWdBZVZQVTVnRDBHL2pXR1BoelBNd0RBSVVRQUhNc0dBRFpROVRtQUk3Y0NSL0VtQUtrRUFBeFE5Um9naFcwRGZFMEFRS0RFa3o3d2tnQ0FqYmdHQUdZbUFHQVExd0JBSlFJQXdqamhmODJEZ0NRU0FMQWgxd0R6OENBZ3ZDUUFZQ0RYQUVBVkFnQUFBZ2tBMk5oTTF3QnJWdnNkcndHQUx3UUF3TW1EZ09RUkFEQ1k1d0RtNVVGQStFSUFBRUFnQVFBN21PRTVBSGY2d0hNQ0FEYmdHZ0NZblFBQWdFQUNBSFl5d3pYQVdxNE5vQzhCQUJ0eERRRE1UQUJBQUNkNTRKd0FnQjFWdkFibzVOYlgzOGFHTkFJQU5tU29BTE1TQUFBUVNBQUFRQ0FCQUR2Yit6a0FEd0FDbHdnQTJKam5BSUFaQ1FBQUNDUUE0QUNWWGdkMGhRQTlDUURZZ1dzQVlEWUNBQUFDQ1FBNHdQdTNiM2I1ZTZ6dmdXc0VBT3pnNDd0OUJqN1hWWHJ1QXZZZ0FHQm5lNTMrV2M0ekdpUVNBTEN4NnFmL2Yvejh6Nk0vQXJBQkFRQTdjdm9IWmlFQVlFTkhudjQ5QUFqY0lnQmdKMDcvd0V3RUFHeWsrdDMvNmVUK0h6b1RBQUFRU0FEQUJzNVAvOWIvd0d3RUFEUTA0Z0ZBNjMvb1RRREF4cHorZ1JrSkFCaXN3OE4vM2ZneHdQQTFBUUFiY3ZvSFppVUFZS0JaVHYrUDN0KzcvNGYrQkFCc3hPbS9CcjhJaUZRQ0FBYVo1ZlQveENrZXVFVUFBQzhJQjhnZ0FHQUFQL2dIcUVZQVFHTk84OEExQWdBZTVQUVBWQ1FBb0xrMVd3QWJBOGdoQUdBZ3AzK2dDZ0VBRDVqdDFUK0FwUVFBQkVoZTdmczlBSENaQUlBN2RYdjRMemtTSUpFQWdCQUdQUENjQUlBN2REdjlBM2tFQUJETEx3SWltUUNBbFNxZi9sMERBRThFQUNBTUlKQUFnQlVxbi82ZkdQYkE2U1FBQUNDU0FJQ0YvTlEvb0JNQkFIZXF1UDUvNGhvQUVBQVFybk1NK0RIQWNKMEFnQVU2UFB4M3J2UGdCMTRuQUFBZ2tBQ0FWM1E4L1QreEJZQmNBZ0FBQWdrQXVLSHo2VCtkM3dOQU9nRUFBSUVFQUZ6aEIvL1U1aFZBdUUwQXdFTFcvMEFuQWdBdWNQb0h1aE1Bc0lEVGZ5M1cvL0E2QVFBQWdRUUFuUEhxSDVCQUFBQ3RMRm4vK3hrQUlBRGdCYWQvSUlVQUFJQkFBZ0QrNU5XLytxei9ZVGtCQURkNG5Rem9TZ0RBeWVrZnlDTUFnQmFzLzJFZEFVQThwMzhna1FDQVYzZ09BT2hJQUFBUnJQL2hKUUZBUElPaFBsc2FXRThBQUVBZ0FRQUxPR0hXWnNzRFh4TUFRR25pRE80akFPRGtoQWprRVFDd2tKTm1UZUlPTGhNQVFGbWlETzRuQUFBZ2tBQ0FQMWtWOStON0N0Y0pBRmpCeW5rZXZoZndHQUVBQUlFRUFEeGpaZHlIN3lYY0pnQ0FjcXovNFhFQ0FGWXlmSUFPQkFEUWp2VS92RTRBd0JuRFkyNDJNRENHQUlBN0dFSkFkUUlBYU1VR0I1WVJBSENCSVRJbm14Y1lSd0FBYlFnM1dFNEF3SjJjUm9IS0JBQlFndUNDc1FRQVhHR2RYSXZ2RjZ3akFPQUJUcVZBVlFJQW1KN1FndkVFQUZDZTlUK3NKd0RnQm9NRjZFb0F3SU9zcDRHS0JBQXd0ZGNDeTVZRzdpTUE0QlVHRE5DUkFBQ0FRQUlBQnZBY3dEYXMvMkU3QWdBQUFna0FXTUJKRStoR0FNQWdyZ0hHc3Y2SGJRa0FBQWdrQUFBZ2tBQ0FoYXljOTJQOUQ5c1RBRENRNXdDQUtnUUFNQlVSQmZzUUFMQ0MxZk8ybGd4LzN3TVlRd0FBVTNEeWgzMEpBQmpNSUZ2UDF3ejJKd0NBTXF6L1lSd0JBQ3N0R1VKT3RNdjVXc0V4QkFCc3hHQjduYThSSEVjQXdJWU11T3ZXZm0ycy8yRXNBUUIzV0RPTWZ2bjFzeEE0NCtzQnh4TUFzQk5EN3crK0RqQUhBUUE3U2g5KzkvNzdyZjloUEFFQU8wdU5nTlIvTjh4S0FNQ2RIam1WR29iTE9mM0ROZ1FBSENRcEFxeitZVDRDQUE2VUVBR0dQOHhKQU1EQk9rZEE1MzhiVlBmTjk5OTkrL3ZSSHdJcSsvanV6YkEvNi8zYmNYL1cwUjRaL2s3L3NEMGJBSmhJbHhPejRRL3pFd0R3b05FRHEzb0VHUDVRZ3dDQUFVVEFId3gvcUVNQXdDRHBFV0Q0UXkwQ0FBYjY4T256MEdGV0xRTHVZZmpETVFRQWJDQXRBcnpyRC9VSUFOakk2QWlZTlFSbS9WekFiUUlBTnRUOXVRRDMvbENYQUlDTmRZMEF3eDlxRXdDd2cyNFJZUGhEZlFJQWR0SWxBZ3gvNk1IdkFvQURWUDM5QVlZLzlHRURBQWRJZTAzUThJZjUyQURBZ1VadUFrNm5iYmNCM3ZXSFhtd0E0RUJWbmd1b3NHVUExaEVBY0xEWkk4QzlQL1FrQUdBQ3MwYUE0UTk5Q1FDWXhHd1JZUGhEYng0Q2hBa2QvWnFnNFEvOTJRREFoSTU4VGREd2h3d0NBQ1pWN1djRkdQNVFpeXNBbU55ZVB5dkF1LzZRd3dZQUpyZlh3NEhlOVljc0FnQUsyRG9DM1B0REhsY0FVTXpvTndRTWY4Z2tBS0NnMGM4RjNNUHdoOXBjQVVCQlJ3L2ZvLzkrNEhFQ0FJbzZhZ2diL3RDREFJREM5aDdHaGovMElRQ2d1TDJHc3VFUHZRZ0FhTUJ3QnRieUZnQTBzOFViQWdJRCtyRUJnR1pHRDJ2REgzb1NBTkRRcUtGdCtFTmZBZ0NhZW5SNEcvN1Ftd0NBeHU0ZDRvWS85Q2NBb0xtMXc5endod3dDQUFJc0hlcUdQK1FRQUJEaXc2ZlBCanp3RndFQVlhNUZnRGlBTEFJQUFwMFBlOE1mOGdnQUNQVTA5QTEveU9SSEFRTkFJQnNBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBL3dlNTFxd1hmM1V2TGdBQUFBQkpSVTVFcmtKZ2dnPT0iLCAic2l6ZXMiOiAiNTEyeDUxMiIsICJ0eXBlIjogImltYWdlL3BuZyIsICJwdXJwb3NlIjogIm1hc2thYmxlIn1dfQ==" />
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAGC0lEQVR4nO3dvY1cVRgG4FmLEMmSZaLtwAUQOnQTBKQUQBkUQErgJggdUgAdOMKyZIncRGPG65k75//3eUJb7N7gfb/vnDvr5eE0mJcvnn/u/QzU9eHjp4fez3DW9UGEndOpbyGaf2Oh50jrMjT7ZoJPrBZlqP4NBJ9cNYtQ7QsLPqXVKELxLyj41FayCM9KfaHTSfhpo2TOijRJ8OkldxtkbwDhp6fc/GUVQPgZQU4Okwsg/IwkNY9JBRB+RpSSy+gCCD8ji81nVAGEnxnE5DS4AMLPTELzGlQA4WdGIbm9WwDhZ2b38lv0RyFgNocFMP1ZwVGObxZA+FnJrTw7ArG1qwUw/VnRtVzbAGztmwKY/qzsab5tALb2VQFMf3ZwmXMbgK19KYDpz07OebcB2JoCsLWH08nxh33ZAGxNAdiaArA1BWBrz1yA2ZkNwNYUgK0pAFtTALamAGxNAdiaArA1BWBrCsDWFICtKQBbUwC2pgADefv6sfcjbEcBBiH8fSjAAC7DrwhtKQBbU4DOTPy+FKCjp+F/8+rx6p9TjwJ0civ8tKUAHRyFXxHaUoDGQie/Y1AbCtCRad+fAjQUOtVdhttRgEZcesekAA0I/7gUoLHY8DsG1aUAlV0GOCb8tkQbClBRavhpRwEayA2/Y1A9ClBJidDaGvUpQGUlQvzTu/cFnoRrFKACR5Z5KEBhpS++jkF1KUAlgjsHBSioxtHnh9//Kv41+Z8CFOKd/5wUYGCmf30KUIDpPy8FyFQr/KZ/GwqwIJ9DhFOADCNOf+GPowAL+eeXH3s/wnQUINFo0/9p+G2CMAqQwFufdSjAQEpNf8IpQKTRp/+IzzQyBRjEn3+n/cy/6Z9HASKd/3FKjUn79vVj0curi/B9CjCIN68eo38jnOmfTwESpR5Z7rksgQlenwIkqP1vdEO2gelfhgJ09u+vf9z8u9RtcHk/sUWOKcDgrm0D078cBUj007v32feA8/Q/2gJnfmV6Hd/1fgDC+ZCrPBuArSlAplqvQ0tybLpNATLkvA59eu4PuQfEcFwKowBsTQEKmOEYxHUKkMlvbp6bAnRQ+rxPOgUYiGK0pwAFlPhUmD4UYAPuKbcpwKJspDAKUMDb148+eJqUAjR2dNH9/refGz4Jp5MCZDP956YAbE0BMpj+81OAxm6d853/+1CARH7Gfg0KkCH1+GPaj0MBEpj+61CARCNffn0KHE4BOrk8BtU8Evk5oGMKEMnxZy0KkKDU8cdluD8FiGD6r0cBIpW+/NoCfSlAINN/TQoQYeRXn2degcZRgACm/7oUYGE+A7hPAe64nP6jHy9Gf74RKQBbU4BFOf6EUYA7ZgmS408aBYgkaGtRgAXNsrVGoAALsJXSKUAAE3VdCpBg5ImrrHEUYHIjl3EGChBohsk6wzOORgHYmgIkGuHoMcIzzE4BFuH4k0YBIgjZehRgUo4/ZShAhlFCaDOlU4BII4RtlOKtQAEytQ6j8JelAAW0CuW17zPCRpqZAhRiMs/p4eWL5597P8SMjn5VSo3fH2T612EDVFB6Gwh/PQqQ6F4AS5VA+OtSgAy1S+BeUZ8CZKpVglv/nelflktwQaUuxsLfjg1Q0FFAQzeB8LelAIXdK0HKkUj461GAClLvBd74tKcAlcSWwBufPhSgotASOPf34y1QAyn/hxnhb8MGaCA2zMLfjg3Q2L1tIPxtPfvw8dND74fYyVHAhb89R6AOBH0cCtDJ0xIoRR8K0NE59MLfz5fzv8swu/nw8dODDcDWFICtfSmA16Hs5Jx3G4CtKQBb+6oAjkHs4DLnNgBb+6YAtgAre5pvG4CtXS2ALcCKruXaBmBrNwtgC7CSW3k+3ABKwAqOcuwIxNLuDfG7BbAFWFnQBlACZhSS2+AjkBIwk9C8Rt0BlIAZxOQ0+hKsBIwsNp9Jb4GUgBGl5DL5NagSMJLUPGZ9DqAEjCAnh0UC7Feq0EOJAVx0gisCrZQ6fRT9UQhHIloombNqgbUNKK3GgK0+sRWBXDVPFs2OLIpArBZH6uZndkXgSOt7ZNdLqzJwOvV9efIf+bcdmd/YurQAAAAASUVORK5CYII=" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<style>
+:root {
+  --bg: #14120F;
+  --surface: #1E1B17;
+  --surface-2: #262220;
+  --surface-3: #322C28;
+  --line: #34302B;
+  --paper: #F3EEE6;
+  --ash: #A39B8D;
+  --ash-dim: #746C60;
+  --ember: #FF7A45;
+  --ember-dim: #B9502A;
+  --ember-glow: rgba(255, 122, 69, 0.35);
+  --teal: #4FB8A6;
+  --gold: #E5B93C;
+  --danger: #E5686B;
+  --radius: 14px;
+  --radius-sm: 9px;
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--paper);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: calc(74px + env(safe-area-inset-bottom));
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a { color: var(--ember); }
+
+.hidden { display: none !important; }
+
+/* ---------- App shell ---------- */
+
+#topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16px + env(safe-area-inset-top)) 20px 14px;
+  background: linear-gradient(180deg, var(--bg) 70%, transparent);
+}
+
+#topbar .brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+#topbar .brand .mark {
+  font-size: 22px;
+}
+
+#topbar h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+#topbar .date {
+  font-size: 13px;
+  color: var(--ash-dim);
+}
+
+main {
+  padding: 0 16px 32px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+section.screen { display: none; animation: fadein .18s ease; }
+section.screen.active { display: block; }
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2.section-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ash-dim);
+  font-weight: 700;
+  margin: 28px 4px 10px;
+}
+h2.section-title:first-child { margin-top: 6px; }
+
+/* ---------- Bottom nav ---------- */
+
+#navbar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 30;
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+
+#navbar button {
+  flex: 1;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 0 2px;
+  color: var(--ash-dim);
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+#navbar button .icon { font-size: 20px; line-height: 1; }
+#navbar button.active { color: var(--ember); }
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 14px 12px;
+  margin-bottom: 10px;
+}
+
+.habit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.habit-card .row1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.habit-emoji {
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.habit-meta { flex: 1; min-width: 0; }
+.habit-meta .name {
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.habit-meta .streak {
+  font-size: 12.5px;
+  color: var(--ash);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+.habit-meta .streak b { color: var(--ember); font-weight: 700; }
+
+.check-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--surface-2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: transform .12s ease, background .15s ease, border-color .15s ease;
+}
+.check-btn.done {
+  border-color: transparent;
+  transform: scale(1.03);
+}
+.check-btn:active { transform: scale(0.9); }
+
+/* ---------- Heatmap ---------- */
+
+.heatmap-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+.heatmap-wrap::-webkit-scrollbar { height: 4px; }
+.heatmap-wrap::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 2px; }
+
+.heatmap {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 3px;
+  width: max-content;
+}
+
+.heatmap .cell {
+  width: 11px; height: 11px;
+  border-radius: 3px;
+  background: var(--surface-3);
+}
+.heatmap.compact .cell { width: 9px; height: 9px; border-radius: 2px; }
+.heatmap .cell.future { background: transparent; }
+.heatmap .cell.clickable { cursor: pointer; }
+
+/* ---------- Detail page ---------- */
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 4px 0 6px;
+}
+.detail-header .habit-emoji { width: 52px; height: 52px; font-size: 24px; border-radius: 14px; }
+.detail-header h2 { margin: 0; font-size: 21px; letter-spacing: -0.02em; }
+
+.back-btn {
+  background: none; border: none; color: var(--ash);
+  font-size: 15px; font-weight: 600;
+  display: flex; align-items: center; gap: 4px;
+  padding: 6px 0 14px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 10px;
+  text-align: center;
+}
+.stat-box .num { font-size: 22px; font-weight: 800; color: var(--paper); }
+.stat-box .lbl { font-size: 11px; color: var(--ash-dim); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.action-row { display: flex; gap: 8px; margin-top: 18px; }
+.action-row button { flex: 1; }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 14.5px;
+  background: var(--surface-2);
+  color: var(--paper);
+  border: 1px solid var(--line);
+}
+.btn.primary { background: var(--ember); color: #1A0F09; border-color: transparent; }
+.btn.danger { background: transparent; color: var(--danger); border-color: rgba(229,104,107,0.3); }
+.btn:active { transform: scale(0.97); }
+
+.fab {
+  position: fixed;
+  right: 18px;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--ember);
+  color: #1A0F09;
+  border: none;
+  font-size: 26px;
+  font-weight: 400;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px var(--ember-glow);
+  z-index: 25;
+}
+.fab:active { transform: scale(0.92); }
+
+/* ---------- Empty state ---------- */
+
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ash-dim);
+}
+.empty .glyph { font-size: 34px; margin-bottom: 10px; opacity: 0.7; }
+.empty .title { color: var(--ash); font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.empty .sub { font-size: 13px; line-height: 1.5; }
+
+/* ---------- Other section ---------- */
+
+.quick-add {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.quick-add input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 14.5px;
+}
+.quick-add input:focus { outline: 2px solid var(--ember); outline-offset: -1px; }
+.quick-add button {
+  background: var(--ember);
+  color: #1A0F09;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0 18px;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.other-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.other-list-item:last-child { border-bottom: none; }
+.other-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.other-list-item .name { flex: 1; font-weight: 600; font-size: 14.5px; }
+.other-list-item .heatmap .cell { width: 8px; height: 8px; }
+
+.today-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 4px; }
+.chip {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex; align-items: center; gap: 6px;
+}
+.chip.on { background: var(--ember); color: #1A0F09; border-color: transparent; }
+
+/* ---------- Challenges ---------- */
+
+.challenge-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.challenge-card .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.challenge-card .name { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
+.challenge-card .tag {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ash);
+}
+.challenge-card .tag.hard { color: var(--ember); background: rgba(255,122,69,0.14); }
+.challenge-card .tag.failed { color: var(--danger); background: rgba(229,104,107,0.14); }
+.challenge-card .tag.done { color: var(--teal); background: rgba(79,184,166,0.14); }
+
+.progress-track {
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill { height: 100%; background: var(--ember); border-radius: 999px; transition: width .25s ease; }
+
+.day-pill { font-size: 12.5px; color: var(--ash); }
+.day-pill b { color: var(--paper); }
+
+.rule-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.rule-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+.rule-item .box {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--ash-dim);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+}
+.rule-item.checked .box { background: var(--teal); border-color: var(--teal); color: #08211D; }
+.rule-item .text { font-size: 14px; font-weight: 500; }
+.rule-item.checked .text { color: var(--ash); text-decoration: line-through; text-decoration-color: var(--ash-dim); }
+
+.template-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.template-opt {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  text-align: left;
+}
+.template-opt.selected { border-color: var(--ember); background: rgba(255,122,69,0.1); }
+.template-opt .t-name { font-weight: 700; font-size: 14px; }
+.template-opt .t-desc { font-size: 11.5px; color: var(--ash-dim); margin-top: 2px; }
+
+/* ---------- Modal / sheet ---------- */
+
+#sheet-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s ease;
+}
+#sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+#sheet {
+  background: var(--surface);
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  border-radius: 20px 20px 0 0;
+  padding: 10px 20px calc(24px + env(safe-area-inset-bottom));
+  max-height: 88vh;
+  overflow-y: auto;
+  transform: translateY(100%);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1);
+}
+#sheet-backdrop.open #sheet { transform: translateY(0); }
+
+.sheet-handle {
+  width: 36px; height: 4px;
+  background: var(--surface-3);
+  border-radius: 2px;
+  margin: 8px auto 14px;
+}
+
+#sheet h3 { font-size: 17px; margin: 0 0 16px; letter-spacing: -0.01em; }
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ash-dim);
+  margin-bottom: 7px;
+}
+.field input[type=text], .field input[type=number], .field textarea {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 15px;
+}
+.field textarea { resize: vertical; min-height: 70px; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--ember); outline-offset: -1px; }
+
+.emoji-grid, .color-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.emoji-opt {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.emoji-opt.selected { border-color: var(--ember); background: rgba(255,122,69,0.15); }
+.color-opt {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+.color-opt.selected { border-color: var(--paper); }
+
+.day-grid { display: flex; gap: 6px; }
+.day-opt {
+  flex: 1;
+  padding: 9px 0;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+}
+.day-opt.selected { background: var(--ember); color: #1A0F09; border-color: transparent; }
+
+.rule-input-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+.rule-input-row input { flex: 1; }
+.rule-input-row button { background: none; border: none; color: var(--ash-dim); font-size: 18px; }
+
+.sheet-actions { display: flex; gap: 8px; margin-top: 6px; }
+.sheet-actions .btn { flex: 1; }
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: calc(90px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--surface-3);
+  color: var(--paper);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: all .25s ease;
+  z-index: 50;
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand">
+    <span class="mark">🔥</span>
+    <h1>Emberlog</h1>
+  </div>
+  <div class="date" id="date-label"></div>
+</header>
+
+<main id="main"></main>
+
+<button class="fab" id="fab" aria-label="Add">＋</button>
+
+<nav id="navbar">
+  <button data-nav="home" class="active"><span class="icon">🏠</span>Home</button>
+  <button data-nav="other"><span class="icon">📝</span>Other</button>
+  <button data-nav="challenges"><span class="icon">🎯</span>Challenges</button>
+</nav>
+
+<div id="sheet-backdrop">
+  <div id="sheet"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const db = (function () {
+// storage.js — all persistence + pure data logic. No DOM here.
+
+const DB_KEY = 'emberlog.v1';
+
+const PALETTE = [
+  '#FF7A45', '#4FB8A6', '#E5B93C', '#8E7CE8',
+  '#E5686B', '#5FA8E0', '#7BC67E', '#D98BC9'
+];
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+function todayStr(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  return dateToStr(d);
+}
+
+function dateToStr(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function strToDate(s) {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function addDays(dateStr, n) {
+  const d = strToDate(dateStr);
+  d.setDate(d.getDate() + n);
+  return dateToStr(d);
+}
+
+function defaultData() {
+  return { version: 1, habits: [], others: [], challenges: [] };
+}
+
+let _cache = null;
+
+function load() {
+  if (_cache) return _cache;
+  try {
+    const raw = localStorage.getItem(DB_KEY);
+    _cache = raw ? JSON.parse(raw) : defaultData();
+  } catch (e) {
+    _cache = defaultData();
+  }
+  if (!_cache.habits) _cache.habits = [];
+  if (!_cache.others) _cache.others = [];
+  if (!_cache.challenges) _cache.challenges = [];
+  return _cache;
+}
+
+function save() {
+  localStorage.setItem(DB_KEY, JSON.stringify(_cache));
+}
+
+// ---------- Habits ----------
+
+function addHabit({ name, emoji, color, freqDays }) {
+  const db = load();
+  const habit = {
+    id: uid(),
+    name: name.trim(),
+    emoji: emoji || '🔥',
+    color: color || PALETTE[db.habits.length % PALETTE.length],
+    freqDays: freqDays && freqDays.length ? freqDays : [0, 1, 2, 3, 4, 5, 6],
+    createdAt: todayStr(),
+    logs: {}
+  };
+  db.habits.push(habit);
+  save();
+  return habit;
+}
+
+function updateHabit(id, patch) {
+  const db = load();
+  const h = db.habits.find(x => x.id === id);
+  if (!h) return;
+  Object.assign(h, patch);
+  save();
+}
+
+function deleteHabit(id) {
+  const db = load();
+  db.habits = db.habits.filter(x => x.id !== id);
+  save();
+}
+
+function toggleHabitDay(id, dateStr) {
+  const db = load();
+  const h = db.habits.find(x => x.id === id);
+  if (!h) return;
+  if (h.logs[dateStr]) delete h.logs[dateStr];
+  else h.logs[dateStr] = true;
+  save();
+  return !!h.logs[dateStr];
+}
+
+// ---------- Other items ----------
+
+function findOrCreateOther(name) {
+  const db = load();
+  const clean = name.trim();
+  if (!clean) return null;
+  let item = db.others.find(o => o.name.toLowerCase() === clean.toLowerCase());
+  if (!item) {
+    item = {
+      id: uid(),
+      name: clean,
+      color: PALETTE[db.others.length % PALETTE.length],
+      createdAt: todayStr(),
+      logs: {}
+    };
+    db.others.push(item);
+  }
+  save();
+  return item;
+}
+
+function updateOther(id, patch) {
+  const db = load();
+  const o = db.others.find(x => x.id === id);
+  if (!o) return;
+  Object.assign(o, patch);
+  save();
+}
+
+function deleteOther(id) {
+  const db = load();
+  db.others = db.others.filter(x => x.id !== id);
+  save();
+}
+
+function toggleOtherDay(id, dateStr) {
+  const db = load();
+  const o = db.others.find(x => x.id === id);
+  if (!o) return;
+  if (o.logs[dateStr]) delete o.logs[dateStr];
+  else o.logs[dateStr] = true;
+  save();
+  return !!o.logs[dateStr];
+}
+
+// ---------- Challenges ----------
+
+const CHALLENGE_TEMPLATES = {
+  '75hard': {
+    label: '75 Hard',
+    duration: 75,
+    hardMode: true,
+    rules: [
+      'Follow a diet — no cheat meals, no alcohol',
+      'Two 45-minute workouts (one outdoors)',
+      'Drink 1 gallon of water',
+      'Read 10 pages of a non-fiction book',
+      'Take a progress photo'
+    ]
+  },
+  '75soft': {
+    label: '75 Soft',
+    duration: 75,
+    hardMode: false,
+    rules: [
+      'Eat mindfully, drink mostly water',
+      'Work out 45 minutes',
+      'Read 10 pages of any book',
+      'One rest-day walk on Sundays'
+    ]
+  },
+  '30day': {
+    label: '30-Day Reset',
+    duration: 30,
+    hardMode: false,
+    rules: [
+      'No sugar',
+      '20 minutes of movement',
+      'Lights out by 11pm'
+    ]
+  }
+};
+
+function addChallenge({ name, templateKey, duration, hardMode, rules }) {
+  const db = load();
+  const challenge = {
+    id: uid(),
+    name: name.trim(),
+    templateKey: templateKey || 'custom',
+    duration: Number(duration),
+    hardMode: !!hardMode,
+    rules: rules.map(r => ({ id: uid(), text: r.trim() })).filter(r => r.text),
+    startDate: todayStr(),
+    dailyLogs: {},
+    failedAt: null,
+    completedAt: null
+  };
+  db.challenges.push(challenge);
+  save();
+  return challenge;
+}
+
+function updateChallenge(id, patch) {
+  const db = load();
+  const c = db.challenges.find(x => x.id === id);
+  if (!c) return;
+  Object.assign(c, patch);
+  save();
+}
+
+function deleteChallenge(id) {
+  const db = load();
+  db.challenges = db.challenges.filter(x => x.id !== id);
+  save();
+}
+
+function toggleChallengeRule(challengeId, dateStr, ruleId) {
+  const db = load();
+  const c = db.challenges.find(x => x.id === challengeId);
+  if (!c) return;
+  if (!c.dailyLogs[dateStr]) c.dailyLogs[dateStr] = {};
+  const day = c.dailyLogs[dateStr];
+  if (day[ruleId]) delete day[ruleId];
+  else day[ruleId] = true;
+
+  // hard mode: if a past day (not today) is left incomplete, and we're marking
+  // today, we don't auto-scan here — resetIfFailed() handles it on render.
+  save();
+  return !!day[ruleId];
+}
+
+function challengeDayComplete(c, dateStr) {
+  const day = c.dailyLogs[dateStr];
+  if (!day) return false;
+  return c.rules.every(r => day[r.id]);
+}
+
+// Checks days strictly between startDate and today (exclusive of today) for hard-mode
+// challenges; if any day is incomplete, marks the challenge failed.
+function resetIfFailed(c) {
+  if (!c.hardMode || c.failedAt || c.completedAt) return c;
+  const today = todayStr();
+  let cursor = c.startDate;
+  while (cursor < today) {
+    if (!challengeDayComplete(c, cursor)) {
+      c.failedAt = cursor;
+      save();
+      return c;
+    }
+    cursor = addDays(cursor, 1);
+  }
+  return c;
+}
+
+function challengeDayIndex(c, dateStr = todayStr()) {
+  // 1-based day number within the challenge
+  const start = strToDate(c.startDate);
+  const cur = strToDate(dateStr);
+  const diff = Math.round((cur - start) / 86400000) + 1;
+  return diff;
+}
+
+// ---------- Streaks & heatmap (shared by habits + other items) ----------
+
+function isScheduled(item, dateStr) {
+  if (!item.freqDays) return true;
+  const dow = strToDate(dateStr).getDay();
+  return item.freqDays.includes(dow);
+}
+
+function computeStreaks(item) {
+  const logs = item.logs || {};
+  let today = todayStr();
+  let cursor = logs[today] ? today : addDays(today, -1);
+  // if today isn't logged yet but today is scheduled and hasn't passed, don't count it as broken
+  let current = 0;
+  while (true) {
+    if (item.freqDays && !isScheduled(item, cursor)) {
+      cursor = addDays(cursor, -1);
+      continue;
+    }
+    if (logs[cursor]) {
+      current++;
+      cursor = addDays(cursor, -1);
+    } else break;
+  }
+
+  // best streak: scan all logged dates
+  const dates = Object.keys(logs).sort();
+  let best = 0, run = 0, prev = null;
+  for (const d of dates) {
+    if (prev) {
+      // count scheduled gap between prev and d
+      let expected = advanceToNextScheduled(item, prev);
+      if (expected === d) run++;
+      else run = 1;
+    } else {
+      run = 1;
+    }
+    best = Math.max(best, run);
+    prev = d;
+  }
+  best = Math.max(best, current);
+
+  return { current, best, total: dates.length };
+}
+
+function advanceToNextScheduled(item, dateStr) {
+  let d = addDays(dateStr, 1);
+  if (!item.freqDays) return d;
+  let guard = 0;
+  while (!isScheduled(item, d) && guard < 8) { d = addDays(d, 1); guard++; }
+  return d;
+}
+
+// returns array of {date, count} for the last `weeks` weeks ending today, aligned to Sunday columns
+function heatmapWeeks(item, weeks = 53) {
+  const today = strToDate(todayStr());
+  const todayDow = today.getDay();
+  const end = new Date(today);
+  end.setDate(end.getDate() + (6 - todayDow)); // extend to end of this week (Saturday)
+  const totalDays = weeks * 7;
+  const start = new Date(end);
+  start.setDate(start.getDate() - totalDays + 1);
+
+  const cols = [];
+  let cursor = new Date(start);
+  for (let w = 0; w < weeks; w++) {
+    const col = [];
+    for (let d = 0; d < 7; d++) {
+      const ds = dateToStr(cursor);
+      col.push({ date: ds, done: !!item.logs[ds], future: cursor > today });
+      cursor.setDate(cursor.getDate() + 1);
+    }
+    cols.push(col);
+  }
+  return cols;
+}
+
+  return { PALETTE, CHALLENGE_TEMPLATES, uid, todayStr, dateToStr, strToDate, addDays, load, save, addHabit, updateHabit, deleteHabit, toggleHabitDay, findOrCreateOther, updateOther, deleteOther, toggleOtherDay, addChallenge, updateChallenge, deleteChallenge, toggleChallengeRule, challengeDayComplete, resetIfFailed, challengeDayIndex, computeStreaks, heatmapWeeks };
+})();
+
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const main = $('#main');
+
+const EMOJIS = ['🔥','💧','🏃','🏋️','🧘','📖','✍️','🥗','😴','🚭','🎯','💊','🧹','🎨','💰','🚶','🧠','🌱','☀️','🎵'];
+
+let route = { screen: 'home', id: null };
+
+function setToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(setToast._t);
+  setToast._t = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function fmtDateHeader() {
+  const d = new Date();
+  return d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+}
+
+// ---------- Routing ----------
+
+function navigate(screen, id = null) {
+  route = { screen, id };
+  const hash = id ? `#/${screen}/${id}` : `#/${screen}`;
+  if (location.hash !== hash) location.hash = hash;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function parseHash() {
+  const parts = location.hash.replace('#/', '').split('/').filter(Boolean);
+  route = { screen: parts[0] || 'home', id: parts[1] || null };
+}
+
+window.addEventListener('hashchange', () => { parseHash(); render(); });
+
+// ---------- Heatmap rendering ----------
+
+function heatmapHTML(item, { weeks = 53, compact = false, clickable = false, kind = 'habit' } = {}) {
+  const cols = db.heatmapWeeks(item, weeks);
+  let html = `<div class="heatmap-wrap"><div class="heatmap${compact ? ' compact' : ''}" data-kind="${kind}" data-id="${item.id}">`;
+  for (const col of cols) {
+    for (const cell of col) {
+      if (cell.future) {
+        html += `<div class="cell future"></div>`;
+      } else {
+        const bg = cell.done ? item.color : 'var(--surface-3)';
+        const cls = clickable ? 'cell clickable' : 'cell';
+        html += `<div class="${cls}" style="background:${bg}" data-date="${cell.date}" title="${cell.date}${cell.done ? ' ✓' : ''}"></div>`;
+      }
+    }
+  }
+  html += `</div></div>`;
+  return html;
+}
+
+// ---------- HOME ----------
+
+function renderHome() {
+  const data = db.load();
+  const today = db.todayStr();
+
+  let html = `
+    <div class="quick-add" id="qa-other">
+      <input type="text" id="qa-input" placeholder="Log something else you did today…" />
+      <button id="qa-btn">＋</button>
+    </div>
+  `;
+
+  html += `<h2 class="section-title">Habits</h2>`;
+  if (data.habits.length === 0) {
+    html += emptyState('🔥', 'No habits yet', 'Tap the + button to start tracking your first habit.');
+  } else {
+    for (const h of data.habits) {
+      const { current, best } = db.computeStreaks(h);
+      const done = !!h.logs[today];
+      html += `
+        <div class="card habit-card" data-habit="${h.id}">
+          <div class="row1">
+            <div class="habit-emoji" style="background:${h.color}22">${h.emoji}</div>
+            <div class="habit-meta" data-open="${h.id}">
+              <div class="name">${escapeHTML(h.name)}</div>
+              <div class="streak">🔥 <b>${current}</b> day${current === 1 ? '' : 's'} · best ${best}</div>
+            </div>
+            <button class="check-btn ${done ? 'done' : ''}" style="${done ? `background:${h.color};border-color:${h.color}` : ''}" data-toggle="${h.id}">
+              ${done ? '✓' : ''}
+            </button>
+          </div>
+          <div data-open="${h.id}">${heatmapHTML(h, { weeks: 18, compact: true })}</div>
+        </div>
+      `;
+    }
+  }
+
+  const activeChallenges = data.challenges.filter(c => !c.completedAt);
+  if (activeChallenges.length) {
+    html += `<h2 class="section-title">Challenges</h2>`;
+    for (const c of activeChallenges) {
+      db.resetIfFailed(c);
+      html += challengeCardHTML(c);
+    }
+  }
+
+  const todayOthers = data.others.filter(o => o.logs[today]);
+  if (todayOthers.length) {
+    html += `<h2 class="section-title">Also did today</h2><div class="today-chips">`;
+    for (const o of todayOthers) {
+      html += `<span class="chip on">${escapeHTML(o.name)}</span>`;
+    }
+    html += `</div>`;
+  }
+
+  main.innerHTML = html;
+
+  $('#qa-btn').addEventListener('click', quickAddOther);
+  $('#qa-input').addEventListener('keydown', e => { if (e.key === 'Enter') quickAddOther(); });
+
+  $$('[data-toggle]').forEach(el => el.addEventListener('click', e => {
+    e.stopPropagation();
+    const id = el.dataset.toggle;
+    db.toggleHabitDay(id, today);
+    render();
+  }));
+  $$('[data-open]').forEach(el => el.addEventListener('click', () => navigate('habit', el.dataset.open)));
+  $$('.challenge-card').forEach(el => el.addEventListener('click', () => navigate('challenge', el.dataset.challenge)));
+}
+
+function quickAddOther() {
+  const input = $('#qa-input');
+  const val = input.value.trim();
+  if (!val) return;
+  const item = db.findOrCreateOther(val);
+  db.toggleOtherDay(item.id, db.todayStr());
+  input.value = '';
+  setToast(`Logged “${item.name}”`);
+  render();
+}
+
+function challengeCardHTML(c) {
+  const idx = Math.min(db.challengeDayIndex(c), c.duration);
+  const pct = Math.round((Math.max(idx - 1, 0) / c.duration) * 100);
+  const today = db.todayStr();
+  const todayDone = db.challengeDayComplete(c, today);
+  let tag = c.hardMode ? '<span class="tag hard">Hard mode</span>' : '<span class="tag">Soft mode</span>';
+  if (c.failedAt) tag = '<span class="tag failed">Reset — failed</span>';
+  if (c.completedAt) tag = '<span class="tag done">Complete 🎉</span>';
+  return `
+    <div class="card challenge-card" data-challenge="${c.id}">
+      <div class="top">
+        <div class="name">${escapeHTML(c.name)}</div>
+        ${tag}
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="day-pill">Day <b>${idx}</b> of ${c.duration} ${!c.failedAt && !c.completedAt ? (todayDone ? '· today done ✓' : '· today pending') : ''}</div>
+    </div>
+  `;
+}
+
+function emptyState(glyph, title, sub) {
+  return `<div class="empty"><div class="glyph">${glyph}</div><div class="title">${title}</div><div class="sub">${sub}</div></div>`;
+}
+
+function escapeHTML(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+// ---------- HABIT DETAIL ----------
+
+function renderHabitDetail(id) {
+  const data = db.load();
+  const h = data.habits.find(x => x.id === id);
+  if (!h) { navigate('home'); return; }
+  const { current, best, total } = db.computeStreaks(h);
+  const today = db.todayStr();
+  const done = !!h.logs[today];
+
+  main.innerHTML = `
+    <button class="back-btn" id="back">‹ Back</button>
+    <div class="detail-header">
+      <div class="habit-emoji" style="background:${h.color}22">${h.emoji}</div>
+      <h2>${escapeHTML(h.name)}</h2>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box"><div class="num">${current}</div><div class="lbl">Streak</div></div>
+      <div class="stat-box"><div class="num">${best}</div><div class="lbl">Best</div></div>
+      <div class="stat-box"><div class="num">${total}</div><div class="lbl">Total</div></div>
+    </div>
+    ${heatmapHTML(h, { weeks: 53, clickable: true })}
+    <div class="action-row">
+      <button class="btn primary" id="toggle-today">${done ? '✓ Done today' : 'Mark today done'}</button>
+    </div>
+    <div class="action-row">
+      <button class="btn" id="edit-habit">Edit</button>
+      <button class="btn danger" id="delete-habit">Delete</button>
+    </div>
+  `;
+
+  $('#back').addEventListener('click', () => navigate('home'));
+  $('#toggle-today').addEventListener('click', () => { db.toggleHabitDay(h.id, today); renderHabitDetail(id); });
+  $('#edit-habit').addEventListener('click', () => openHabitSheet(h));
+  $('#delete-habit').addEventListener('click', () => {
+    if (confirm(`Delete “${h.name}”? This can't be undone.`)) { db.deleteHabit(h.id); navigate('home'); }
+  });
+  $$('.cell.clickable').forEach(el => el.addEventListener('click', () => {
+    const dateStr = el.dataset.date;
+    if (dateStr > today) return;
+    db.toggleHabitDay(h.id, dateStr);
+    renderHabitDetail(id);
+  }));
+}
+
+// ---------- OTHER ----------
+
+function renderOther() {
+  const data = db.load();
+  let html = `
+    <div class="quick-add" id="qa-other2">
+      <input type="text" id="qa-input2" placeholder="Add or log something…" />
+      <button id="qa-btn2">＋</button>
+    </div>
+  `;
+  if (data.others.length === 0) {
+    html += emptyState('📝', 'Nothing logged yet', 'Anything that isn\u2019t a daily habit goes here — one-offs, errands, whatever. Each gets its own heatmap.');
+  } else {
+    html += `<div class="card" style="padding:4px 14px;">`;
+    for (const o of data.others) {
+      const today = db.todayStr();
+      const done = !!o.logs[today];
+      html += `
+        <div class="other-list-item" data-open-other="${o.id}">
+          <span class="other-dot" style="background:${o.color}"></span>
+          <span class="name">${escapeHTML(o.name)}</span>
+          ${heatmapHTML(o, { weeks: 10, compact: true })}
+          <button class="check-btn" style="width:32px;height:32px;flex-shrink:0;${done ? `background:${o.color};border-color:${o.color}` : ''}" data-toggle-other="${o.id}">${done ? '✓' : ''}</button>
+        </div>
+      `;
+    }
+    html += `</div>`;
+  }
+  main.innerHTML = html;
+
+  $('#qa-btn2').addEventListener('click', () => {
+    const input = $('#qa-input2');
+    const val = input.value.trim();
+    if (!val) return;
+    const item = db.findOrCreateOther(val);
+    db.toggleOtherDay(item.id, db.todayStr());
+    input.value = '';
+    renderOther();
+  });
+  $('#qa-input2').addEventListener('keydown', e => { if (e.key === 'Enter') $('#qa-btn2').click(); });
+
+  $$('[data-toggle-other]').forEach(el => el.addEventListener('click', e => {
+    e.stopPropagation();
+    db.toggleOtherDay(el.dataset.toggleOther, db.todayStr());
+    renderOther();
+  }));
+  $$('[data-open-other]').forEach(el => el.addEventListener('click', () => openOtherSheet(el.dataset.openOther)));
+}
+
+function openOtherSheet(id) {
+  const data = db.load();
+  const o = data.others.find(x => x.id === id);
+  if (!o) return;
+  const html = `
+    <div class="sheet-handle"></div>
+    <h3>${escapeHTML(o.name)}</h3>
+    ${heatmapHTML(o, { weeks: 26, clickable: true })}
+    <div class="field" style="margin-top:16px;">
+      <label>Rename</label>
+      <input type="text" id="rename-other" value="${escapeHTML(o.name)}" />
+    </div>
+    <div class="sheet-actions">
+      <button class="btn primary" id="save-other">Save</button>
+      <button class="btn danger" id="delete-other">Delete</button>
+    </div>
+  `;
+  openSheet(html, () => {
+    $$('.cell.clickable').forEach(el => el.addEventListener('click', () => {
+      const dateStr = el.dataset.date;
+      if (dateStr > db.todayStr()) return;
+      db.toggleOtherDay(o.id, dateStr);
+      openOtherSheet(id);
+    }));
+    $('#save-other').addEventListener('click', () => {
+      const name = $('#rename-other').value.trim();
+      if (name) db.updateOther(o.id, { name });
+      closeSheet();
+      renderOther();
+    });
+    $('#delete-other').addEventListener('click', () => {
+      if (confirm(`Delete “${o.name}”?`)) { db.deleteOther(o.id); closeSheet(); renderOther(); }
+    });
+  });
+}
+
+// ---------- CHALLENGES ----------
+
+function renderChallenges() {
+  const data = db.load();
+  data.challenges.forEach(db.resetIfFailed);
+  let html = '';
+  if (data.challenges.length === 0) {
+    html += emptyState('🎯', 'No challenges yet', 'Start a 75 Hard, 75 Soft, or write your own rules. Tap + to begin.');
+  } else {
+    const active = data.challenges.filter(c => !c.completedAt);
+    const done = data.challenges.filter(c => c.completedAt);
+    for (const c of active) html += challengeCardHTML(c);
+    if (done.length) {
+      html += `<h2 class="section-title">Completed</h2>`;
+      for (const c of done) html += challengeCardHTML(c);
+    }
+  }
+  main.innerHTML = html;
+  $$('.challenge-card').forEach(el => el.addEventListener('click', () => navigate('challenge', el.dataset.challenge)));
+}
+
+function renderChallengeDetail(id) {
+  const data = db.load();
+  const c = data.challenges.find(x => x.id === id);
+  if (!c) { navigate('challenges'); return; }
+  db.resetIfFailed(c);
+
+  const today = db.todayStr();
+  const idx = Math.min(db.challengeDayIndex(c), c.duration);
+  const dayLog = c.dailyLogs[today] || {};
+  const locked = !!c.failedAt || !!c.completedAt;
+  const allDoneToday = c.rules.every(r => dayLog[r.id]);
+
+  if (!locked && idx >= c.duration && allDoneToday && !c.completedAt) {
+    db.updateChallenge(c.id, { completedAt: today });
+  }
+
+  let statusLine = '';
+  if (c.failedAt) statusLine = `<div class="empty" style="padding:14px 0 6px;"><div class="title" style="color:var(--danger)">Reset on ${c.failedAt}</div><div class="sub">A day was left incomplete. Start fresh whenever you're ready.</div></div>`;
+  else if (c.completedAt) statusLine = `<div class="empty" style="padding:14px 0 6px;"><div class="glyph">🎉</div><div class="title">Completed!</div><div class="sub">You finished all ${c.duration} days.</div></div>`;
+
+  let rulesHTML = '';
+  if (!locked) {
+    rulesHTML = `<div class="rule-list">` + c.rules.map(r => `
+      <div class="rule-item ${dayLog[r.id] ? 'checked' : ''}" data-rule="${r.id}">
+        <div class="box">${dayLog[r.id] ? '✓' : ''}</div>
+        <div class="text">${escapeHTML(r.text)}</div>
+      </div>
+    `).join('') + `</div>`;
+  }
+
+  main.innerHTML = `
+    <button class="back-btn" id="back">‹ Back</button>
+    <div class="detail-header" style="align-items:flex-start;">
+      <h2 style="flex:1">${escapeHTML(c.name)}</h2>
+    </div>
+    <div class="day-pill" style="margin-bottom:10px;">Day <b>${idx}</b> of ${c.duration} ${c.hardMode ? '· hard mode' : '· soft mode'}</div>
+    <div class="progress-track"><div class="progress-fill" style="width:${Math.round((idx-1)/c.duration*100)}%"></div></div>
+    ${statusLine}
+    ${!locked ? `<h2 class="section-title">Today's checklist</h2>${rulesHTML}` : ''}
+    <div class="action-row">
+      <button class="btn danger" id="delete-challenge">Delete challenge</button>
+    </div>
+  `;
+
+  $('#back').addEventListener('click', () => navigate('challenges'));
+  $('#delete-challenge').addEventListener('click', () => {
+    if (confirm(`Delete “${c.name}”?`)) { db.deleteChallenge(c.id); navigate('challenges'); }
+  });
+  $$('[data-rule]').forEach(el => el.addEventListener('click', () => {
+    db.toggleChallengeRule(c.id, today, el.dataset.rule);
+    renderChallengeDetail(id);
+  }));
+}
+
+// ---------- Sheets (bottom modal) ----------
+
+function openSheet(innerHTML, onMount) {
+  const backdrop = $('#sheet-backdrop');
+  const sheet = $('#sheet');
+  sheet.innerHTML = innerHTML;
+  backdrop.classList.add('open');
+  if (onMount) onMount();
+}
+function closeSheet() {
+  $('#sheet-backdrop').classList.remove('open');
+}
+$('#sheet-backdrop').addEventListener('click', e => { if (e.target.id === 'sheet-backdrop') closeSheet(); });
+
+// ---- Add Habit sheet ----
+
+function openHabitSheet(existing = null) {
+  const isEdit = !!existing;
+  const selectedEmoji = { v: existing?.emoji || '🔥' };
+  const selectedColor = { v: existing?.color || db.PALETTE[0] };
+  const selectedDays = { v: existing?.freqDays ? [...existing.freqDays] : [0,1,2,3,4,5,6] };
+  const DOW = ['S','M','T','W','T','F','S'];
+
+  const html = `
+    <div class="sheet-handle"></div>
+    <h3>${isEdit ? 'Edit habit' : 'New habit'}</h3>
+    <div class="field">
+      <label>Name</label>
+      <input type="text" id="h-name" placeholder="e.g. Drink water" value="${existing ? escapeHTML(existing.name) : ''}" />
+    </div>
+    <div class="field">
+      <label>Icon</label>
+      <div class="emoji-grid" id="h-emoji">
+        ${EMOJIS.map(e => `<button type="button" class="emoji-opt ${e === selectedEmoji.v ? 'selected' : ''}" data-emoji="${e}">${e}</button>`).join('')}
+      </div>
+    </div>
+    <div class="field">
+      <label>Color</label>
+      <div class="color-grid" id="h-color">
+        ${db.PALETTE.map(c => `<button type="button" class="color-opt ${c === selectedColor.v ? 'selected' : ''}" data-color="${c}" style="background:${c}"></button>`).join('')}
+      </div>
+    </div>
+    <div class="field">
+      <label>Repeat on</label>
+      <div class="day-grid" id="h-days">
+        ${DOW.map((d, i) => `<button type="button" class="day-opt ${selectedDays.v.includes(i) ? 'selected' : ''}" data-day="${i}">${d}</button>`).join('')}
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn primary" id="h-save">${isEdit ? 'Save changes' : 'Create habit'}</button>
+      ${isEdit ? '' : ''}
+    </div>
+  `;
+
+  openSheet(html, () => {
+    $('#h-name').focus();
+    $$('#h-emoji .emoji-opt').forEach(el => el.addEventListener('click', () => {
+      selectedEmoji.v = el.dataset.emoji;
+      $$('#h-emoji .emoji-opt').forEach(x => x.classList.remove('selected'));
+      el.classList.add('selected');
+    }));
+    $$('#h-color .color-opt').forEach(el => el.addEventListener('click', () => {
+      selectedColor.v = el.dataset.color;
+      $$('#h-color .color-opt').forEach(x => x.classList.remove('selected'));
+      el.classList.add('selected');
+    }));
+    $$('#h-days .day-opt').forEach(el => el.addEventListener('click', () => {
+      const day = Number(el.dataset.day);
+      const i = selectedDays.v.indexOf(day);
+      if (i >= 0) { if (selectedDays.v.length > 1) selectedDays.v.splice(i, 1); }
+      else selectedDays.v.push(day);
+      el.classList.toggle('selected');
+    }));
+    $('#h-save').addEventListener('click', () => {
+      const name = $('#h-name').value.trim();
+      if (!name) { $('#h-name').focus(); return; }
+      const payload = { name, emoji: selectedEmoji.v, color: selectedColor.v, freqDays: selectedDays.v };
+      if (isEdit) db.updateHabit(existing.id, payload);
+      else db.addHabit(payload);
+      closeSheet();
+      render();
+    });
+  });
+}
+
+// ---- New Challenge sheet ----
+
+function openChallengeSheet() {
+  const state = { templateKey: 'custom', duration: 30, hardMode: false, rules: [''] };
+
+  function templateOpt(key) {
+    const t = db.CHALLENGE_TEMPLATES[key];
+    return `<button type="button" class="template-opt ${state.templateKey === key ? 'selected' : ''}" data-tpl="${key}">
+      <div class="t-name">${t.label}</div>
+      <div class="t-desc">${t.duration} days · ${t.rules.length} rules</div>
+    </button>`;
+  }
+
+  function render_() {
+    const html = `
+      <div class="sheet-handle"></div>
+      <h3>New challenge</h3>
+      <div class="field">
+        <label>Start from a template</label>
+        <div class="template-grid">
+          ${templateOpt('75hard')}
+          ${templateOpt('75soft')}
+          ${templateOpt('30day')}
+          <button type="button" class="template-opt ${state.templateKey === 'custom' ? 'selected' : ''}" data-tpl="custom">
+            <div class="t-name">Custom</div>
+            <div class="t-desc">Write your own rules</div>
+          </button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Challenge name</label>
+        <input type="text" id="c-name" value="${escapeHTML(state.name || (db.CHALLENGE_TEMPLATES[state.templateKey]?.label || ''))}" placeholder="e.g. 75 Hard" />
+      </div>
+      <div class="field">
+        <label>Duration (days)</label>
+        <input type="number" id="c-duration" min="1" max="365" value="${state.duration}" />
+      </div>
+      <div class="field">
+        <label>Rules — every rule must be done every day</label>
+        <div id="c-rules">
+          ${state.rules.map((r, i) => `
+            <div class="rule-input-row">
+              <input type="text" data-rule-idx="${i}" value="${escapeHTML(r)}" placeholder="e.g. Read 10 pages" />
+              <button type="button" data-remove-rule="${i}">✕</button>
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" class="btn" id="c-add-rule" style="width:100%;">+ Add rule</button>
+      </div>
+      <div class="field">
+        <label>Mode</label>
+        <div class="day-grid">
+          <button type="button" class="day-opt ${!state.hardMode ? 'selected' : ''}" data-mode="soft">Soft — just track</button>
+          <button type="button" class="day-opt ${state.hardMode ? 'selected' : ''}" data-mode="hard">Hard — reset on miss</button>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn primary" id="c-save">Start challenge</button>
+      </div>
+    `;
+    openSheet(html, mount);
+  }
+
+  function mount() {
+    $$('.template-opt').forEach(el => el.addEventListener('click', () => {
+      const key = el.dataset.tpl;
+      state.templateKey = key;
+      if (key !== 'custom') {
+        const t = db.CHALLENGE_TEMPLATES[key];
+        state.duration = t.duration;
+        state.hardMode = t.hardMode;
+        state.rules = [...t.rules];
+        state.name = t.label;
+      } else {
+        state.rules = state.rules.length ? state.rules : [''];
+        state.name = $('#c-name') ? $('#c-name').value : '';
+      }
+      render_();
+    }));
+    $('#c-add-rule').addEventListener('click', () => {
+      state.name = $('#c-name').value;
+      state.duration = Number($('#c-duration').value) || state.duration;
+      state.rules = $$('#c-rules input').map(i => i.value);
+      state.rules.push('');
+      render_();
+    });
+    $$('[data-remove-rule]').forEach(el => el.addEventListener('click', () => {
+      state.name = $('#c-name').value;
+      state.duration = Number($('#c-duration').value) || state.duration;
+      state.rules = $$('#c-rules input').map(i => i.value);
+      state.rules.splice(Number(el.dataset.removeRule), 1);
+      if (!state.rules.length) state.rules = [''];
+      render_();
+    }));
+    $$('[data-mode]').forEach(el => el.addEventListener('click', () => {
+      state.hardMode = el.dataset.mode === 'hard';
+      $$('[data-mode]').forEach(x => x.classList.remove('selected'));
+      el.classList.add('selected');
+    }));
+    $('#c-save').addEventListener('click', () => {
+      const name = $('#c-name').value.trim();
+      const duration = Number($('#c-duration').value);
+      const rules = $$('#c-rules input').map(i => i.value).filter(v => v.trim());
+      if (!name || !duration || !rules.length) {
+        setToast('Add a name, duration, and at least one rule');
+        return;
+      }
+      db.addChallenge({ name, templateKey: state.templateKey, duration, hardMode: state.hardMode, rules });
+      closeSheet();
+      navigate('challenges');
+    });
+  }
+
+  render_();
+}
+
+// ---------- Render dispatch ----------
+
+function render() {
+  $$('#navbar button').forEach(b => b.classList.toggle('active', b.dataset.nav === route.screen || (route.screen === 'habit' && b.dataset.nav === 'home') || (route.screen === 'challenge' && b.dataset.nav === 'challenges')));
+
+  if (route.screen === 'home') renderHome();
+  else if (route.screen === 'habit') renderHabitDetail(route.id);
+  else if (route.screen === 'other') renderOther();
+  else if (route.screen === 'challenges') renderChallenges();
+  else if (route.screen === 'challenge') renderChallengeDetail(route.id);
+  else renderHome();
+
+  $('#fab').classList.toggle('hidden', route.screen === 'habit' || route.screen === 'challenge' || route.screen === 'other');
+  $('#fab').textContent = route.screen === 'challenges' ? '🎯' : '＋';
+}
+
+// ---------- Wiring ----------
+
+$$('#navbar button').forEach(b => b.addEventListener('click', () => navigate(b.dataset.nav)));
+
+$('#fab').addEventListener('click', () => {
+  if (route.screen === 'challenges') openChallengeSheet();
+  else openHabitSheet();
+});
+
+$('#date-label').textContent = fmtDateHeader();
+
+parseHash();
+render();
+
+
+</script>
+</body>
+</html>
